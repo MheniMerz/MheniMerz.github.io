@@ -23,31 +23,24 @@
     <!-- Collect the nav links, forms, and other content for toggling -->
     <div class="collapse navbar-collapse navbar-right navbar-main-collapse">
       <ul class="nav navbar-nav">
-        {% if page.section-type == "index" %}
-
-          <!-- Scroll to section for each page in index -->
-          {% for p in site.pages_list %}
-            <li>
+        {% for p in site.pages_list %}
+          {% assign url_prefix = p[1] | slice: 0, 8 %}
+          <li>
+            {% if url_prefix == "https://" %}
+              <a href="{{ p[1] }}"> {{p[0]}} </a>
+            {% elsif page.section-type == "index" %}
               <a class="page-scroll" href="#{{ p[1] }}"> {{p[0]}} </a>
-            </li>
-          {% endfor %}
-
-        {% else %}
-          <!-- Blog, Post, Tag and Error pages -->
-          {% for p in site.pages_list %}
-            <li>
-            {% if p[1] == "latest-post" %}
+            {% elsif p[1] == "latest-post" %}
               {% if page.url == "/blog/index.html" | prepend: {{site.baseurl}} %}
                 <a class="page-scroll" href="#page"> {{p[0]}} </a>
               {% else %}
                 <a href="{{site.baseurl}}/blog/"> {{p[0]}} </a>
               {% endif %}
             {% else %}
-                <a href="{{site.baseurl}}/#{{ p[1] }}"> {{p[0]}} </a>
+              <a href="{{site.baseurl}}/#{{ p[1] }}"> {{p[0]}} </a>
             {% endif %}
-            </li>
-          {% endfor %}
-        {% endif %}
+          </li>
+        {% endfor %}
       </ul>
     </div>
   </div>
