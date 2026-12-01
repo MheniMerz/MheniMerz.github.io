@@ -193,6 +193,7 @@ pages_list:
   About: 'about'
   Blog: 'latest-post'
   Timeline: 'timeline'
+  Learn Quantum: 'https://merzouki.com/learn_quantum/'
   Contact: 'contact'
 
 # Exclusion list from the generated _site
